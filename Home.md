@@ -32,7 +32,7 @@ The normal behavior of ILMerge is to not allow there to be more than one public 
 
 So this option allows the user to either allow all public types to be renamed when they are duplicates, or to specify it for arbitrary type names. On the command line, there can be as many options as desired, if followed by a colon and a type name, otherwise just specify it alone with no colon (and type name) to allow all duplicates.
 When used through the API, an argument of "null" means to allow all public types to be renamed.  
-Default: no duplicates of public types allowed 
+Default: no duplicates of public types allowed  
 Command line option: `[/allowDup[:typeName]]*`
 
 ### 2.2	AllowMultipleAssemblyLevelAttributes
