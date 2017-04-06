@@ -48,38 +48,38 @@ Default: false
 Command line option: `/wildcards`
 
 ### 2.4	AllowZeroPeKind
-public bool AllowZeroPeKind { get; set; }
+`public bool AllowZeroPeKind { get; set; }`  
 When this is set before calling Merge, then if an assembly's PeKind flag (this is the value of the field listed as .corflags in the Manifest) is zero it will be treated as if it was ILonly. This can be used to allow C++ assemblies to be merged; it does not appear that the C++ compiler writes the value as ILonly. However, if such an assembly has any non-IL features, then they will probably not be copied over into the target assembly correctly. So please use this option with caution.
-Default: false
-Command line option: /zeroPeKind
+Default: false  
+Command line option: `/zeroPeKind`
 
 ### 2.5	AttributeFile
 public string AttributeFile { get; set; }
-If this is set before calling Merge, then it specifies the path and filename to an atttribute assembly, an assembly that will be used to get all of the assembly-level attributes such as Culture, Version, etc. It will also be used to get the Win32 Resources from. It is mutually exclusive with the CopyAttributes property (Section 2.7). When it is not specified, then the Win32 Resources from the primary assembly are copied over into the target assembly. If it is not a full path, then the current directory is used.
+If this is set before calling Merge, then it specifies the path and filename to an atttribute assembly, an assembly that will be used to get all of the assembly-level attributes such as Culture, Version, etc. It will also be used to get the Win32 Resources from. It is mutually exclusive with the CopyAttributes property (Section 2.7). When it is not specified, then the Win32 Resources from the primary assembly are copied over into the target assembly. If it is not a full path, then the current directory is used.  
 Default: null
-Command line option: /attr:filename
+Command line option: `/attr:filename`
 
 ### 2.6	Closed
-public bool Closed { get; set; }
-When this is set before calling Merge, then the "transitive closure" of the input assemblies is computed and added to the list of input assemblies. An assembly is considered part of the transitive closure if it is referenced, either directly or indirectly, from one of the originally specified input assemblies and it has an external reference to one of the input assemblies, or one of the assemblies that has such a reference. Complicated, but that is life...
-Default: false
-Command line option: /closed
+`public bool Closed { get; set; }`  
+When this is set before calling `Merge`, then the "transitive closure" of the input assemblies is computed and added to the list of input assemblies. An assembly is considered part of the transitive closure if it is referenced, either directly or indirectly, from one of the originally specified input assemblies and it has an external reference to one of the input assemblies, or one of the assemblies that has such a reference. Complicated, but that is life...
+Default: false  
+Command line option: `/closed`
 
 ### 2.7	CopyAttributes
-public bool CopyAttributes { get; set; }
-When this is set before calling Merge, then the assembly level attributes of each input assembly are copied over into the target assembly. Any duplicate attribute overwrites a previously copied attribute. If you want to allow duplicates (for those attributes whose type specifies “AllowMultiple” in their definition), then you can also set the AllowMultipleAssemblyLevelAttributes (Section 2.2). The input assemblies are processed in the order they are specified. This option is mutually exclusive with specifying an attribute assembly, i.e., the property AttributeFile (Section 2.5). When an attribute assembly is specified, then no assembly-level attributes are copied over from the input assemblies.
-Default: false
-Command line option: /copyattrs
+`public bool CopyAttributes { get; set; }`  
+When this is set before calling Merge, then the assembly level attributes of each input assembly are copied over into the target assembly. Any duplicate attribute overwrites a previously copied attribute. If you want to allow duplicates (for those attributes whose type specifies “AllowMultiple” in their definition), then you can also set the `AllowMultipleAssemblyLevelAttributes` (Section 2.2). The input assemblies are processed in the order they are specified. This option is mutually exclusive with specifying an attribute assembly, i.e., the property AttributeFile (Section 2.5). When an attribute assembly is specified, then no assembly-level attributes are copied over from the input assemblies.  
+Default: false  
+Command line option: `/copyattrs`
 
 ### 2.8	DebugInfo
-public bool DebugInfo { get; set; }
-When this is set to true, ILMerge creates a .pdb file for the output assembly and merges into it any .pdb files found for input assemblies.  If you do not want a .pdb file created for the output assembly, either set this property to false or else specify the /ndebug option at the command line.
-Default: true
-Command line option: /ndebug
+`public bool DebugInfo { get; set; }`  
+When this is set to true, ILMerge creates a .pdb file for the output assembly and merges into it any .pdb files found for input assemblies.  If you do not want a .pdb file created for the output assembly, either set this property to false or else specify the /ndebug option at the command line.  
+Default: true  
+Command line option: `/ndebug`
 
 ### 2.9	DelaySign
-public bool DelaySign { get; set; }
-When this is set before calling Merge, then the target assembly will be delay signed. This can be set only in conjunction with the /keyfile option (Section 2.13).
+`public bool DelaySign { get; set; }`  
+When this is set before calling Merge, then the target assembly will be delay signed. This can be set only in conjunction with the /keyfile option (Section 2.13).  
 Default: false
 
 ### 2.10	ExcludeFile
